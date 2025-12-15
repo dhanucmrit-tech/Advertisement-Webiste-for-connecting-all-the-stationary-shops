@@ -1,0 +1,76 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "testuser_1763898700329",
+      "password": "Pass123!",
+      "name": "Smoke Tester",
+      "email": "testuser_1763898700329@example.com",
+      "role": "customer"
+    },
+    {
+      "id": 2,
+      "username": "testuser",
+      "password": "$2a$10$RJUaN/UD67VOVbp3hKIyS.Ci9btnJ4U50AeSMbGV/TDes0Md9Kj0u",
+      "name": "Test User",
+      "email": "test@example.com",
+      "role": "user"
+    },
+    {
+      "id": 3,
+      "username": "newuser",
+      "password": "$2a$10$tRa44K1Yu3/QcPQ1ypKv6.9gl50Rj614fZr.DDOD1SFLLJInS9mje",
+      "name": "New User",
+      "email": "new@test.com",
+      "role": "user"
+    },
+    {
+      "id": 4,
+      "username": "testuser2",
+      "password": "$2a$10$eBS1vUL5qYKvlC4wL6W0lOintY7K53gyhQdoEfVFjVZ5lKTiRagmq",
+      "name": "Test User 2",
+      "email": "test2@example.com",
+      "role": "user"
+    }
+  ],
+  "sessions": {
+    "quclb4twvcimibnqrv4": 1,
+    "gzwixplzi3nmibnqrvr": 1,
+    "7jfhv87tuvqmixat79w": {
+      "userId": 2,
+      "createdAt": "2025-12-08T15:20:34.581Z",
+      "expiresAt": "2025-12-15T15:20:34.581Z"
+    },
+    "tbdya0hffzmixaugpm": {
+      "userId": 2,
+      "createdAt": "2025-12-08T15:21:33.466Z",
+      "expiresAt": "2025-12-15T15:21:33.466Z"
+    },
+    "qm7gphq5nymixb89j1": {
+      "userId": 3,
+      "createdAt": "2025-12-08T15:32:17.341Z",
+      "expiresAt": "2025-12-15T15:32:17.341Z"
+    },
+    "4952xvjnjxamixd52vs": {
+      "userId": 4,
+      "createdAt": "2025-12-08T16:25:47.992Z",
+      "expiresAt": "2025-12-15T16:25:47.992Z"
+    }
+  },
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "items": [
+        {
+          "id": 1,
+          "name": "Pencil",
+          "price": 20,
+          "quantity": 2
+        }
+      ],
+      "total": 40,
+      "createdAt": "2025-11-23T11:51:40.464Z"
+    }
+  ]
+}

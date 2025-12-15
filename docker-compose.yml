@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  badsha-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_change_in_production}
+      REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:-your_refresh_secret_change_in_production}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      ENABLE_SMTP: ${ENABLE_SMTP:-false}
+    volumes:
+      - ./db.json:/app/db.json
+    restart: unless-stopped
+    networks:
+      - badsha-network
+    labels:
+      - "com.badsha.description=BADSHA Shopping API Server"
+      - "com.badsha.version=1.0.0"
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - badsha-app
+    networks:
+      - badsha-network
+    restart: unless-stopped
+
+networks:
+  badsha-network:
+    driver: bridge
